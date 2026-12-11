@@ -8,9 +8,9 @@ Demo content needs real images, and a demo worth opting into is easily 1–2 MB.
 
 ## Format
 
-`content/manifest.json` is the exact payload shape [`Cwmcontentimporter`](https://github.com/Joomla-Bible-Study/Proclaim/blob/development/admin/src/Lib/Cwmcontentimporter.php) accepts: `teachers`, `series`, `messages`, `mediafiles` sections, each entry a plain object with a source `id` other entries reference. Importing is additive and tracked — every row and file it creates is recorded in Proclaim's import-set manifest, so it can be found again and cleanly removed. See that class's own docblock for the full contract.
+`content/manifest.json` is the exact payload [`Cwmcontentimporter`](https://github.com/Joomla-Bible-Study/Proclaim/blob/11.0.0-dev/admin/src/Lib/Cwmcontentimporter.php) accepts on Proclaim 11: the sections `teachers`, `series`, `locations`, `messages`, `mediafiles` and `files`, each a list of plain objects. Entries refer to each other by a source `id` that only means something inside this file; the importer maps every one to a new row. Importing is additive and tracked: every row and file it creates is recorded in Proclaim's import-set manifest, so the set can be found again and removed cleanly.
 
-`content/images/` holds the teacher/series images the manifest's `files[]` entries reference by relative path — the only binary content this repo ships. Audio and video are demonstrated by URL (a real YouTube link for the platform/YouTube server type), never bundled as bytes.
+`content/images/` holds the images that `files[]` entries copy into the site, the only binary content this repo ships. Video is demonstrated by YouTube link, never bundled.
 
 ## Versioning
 
@@ -20,28 +20,29 @@ Tagged against the Proclaim schema version it was authored against (e.g. `v11.0.
 
 Released as a GitHub release asset and catalogued in Akeeba Release System (ARS) as a `type: link` item — exactly how `pkg_proclaim` itself is distributed. One artifact serves the setup-wizard fetch, CI/E2E fixtures, and manual review, all from the same bytes. The archive's checksum is published alongside the release and pinned in the Proclaim package at release time, not fetched at runtime from this repo's own host.
 
-## Building a release archive
+## Checking and building
 
 ```bash
-cd content
-zip -r ../proclaim-demo-content-<version>.zip manifest.json images/
-sha256sum ../proclaim-demo-content-<version>.zip
+php build/build-archive.php --check           # check content/manifest.json
+php build/build-archive.php 11.0.0            # check, then build dist/proclaim-demo-content-11.0.0.zip
 ```
 
-(A proper build script belongs here once the archive format is finalized — see the open items below.)
+The checks mirror the rules of Proclaim 11's importer and setup-wizard fetcher, so content that passes is content a site accepts, apart from what only a live site can tell: a title or alias it already has, or a topic or server it lacks. `--draft` builds with placeholder media, never for a release.
+
+The archive holds `manifest.json` and a flat `images/` folder, nothing else, which is all the fetcher extracts. It's built the same way every time, so rebuilding a tag with the same PHP and libzip gives the same sha256 as the published asset. The script prints the `PINNED_RELEASE` lines to put in Proclaim's `Cwmdemocontentfetcher`.
 
 ## Status
 
 See [Joomla-Bible-Study/Proclaim#2178](https://github.com/Joomla-Bible-Study/Proclaim/issues/2178) for the design discussion and [#2145](https://github.com/Joomla-Bible-Study/Proclaim/issues/2145) for the epic.
 
-`content/manifest.json` is drafted and live-verified against a real Proclaim install (imports cleanly, every state renders correctly, removes cleanly). Still open before a release can be cut:
+The content: three fictional teachers, two campuses, a four-message series and a two-message series on the Psalms, and a standalone message at the second campus. Together they show a co-taught message, an unpublished and an archived one, ten topics in use, and references that cross chapters.
 
-- **A real YouTube URL.** `mediafiles[0].params.filename` is a placeholder — needs a rights-clear, real public video before this ships.
-- **A second location, not yet added to the manifest.** [Proclaim#2196](https://github.com/Joomla-Bible-Study/Proclaim/issues/2196) shipped `Cwmcontentimporter` support for a `locations` section, so this is now unblocked — the manifest just doesn't reference one yet. Note for whoever adds it: `messages[].location_id` is closed-world against `locations[]` in the *same* payload, so this repo needs its own location entries; it cannot reference a site's existing seeded one.
-- **Podcast enclosure, local-file and external-embed media types are not demonstrated at all**, by decision — avoids any new CWM hosting commitment for demo audio/video. YouTube (real public link) is the only media type this set demonstrates.
-- **ARS cataloguing** — needs a Category and Update Stream created via the ARS admin UI (`plg_webservices_ars` does not expose a creation API for either yet); `cwm-build.config.json` in this repo carries placeholder ids until then.
-- **The wizard-side fetch** (Proclaim issue #2177) and the network-fetch/checksum-verification path it needs.
-- **No images yet** — `content/images/` is empty; teacher photos were deliberately skipped for this draft.
+Still open before the first release:
+
+- **Video.** `mediafiles[0].params.filename` is a placeholder. YouTube is the only media type this set demonstrates, by decision, so it needs real, rights-clear public videos that will stay up.
+- **Images.** Proclaim 11's importer copies `files[]` into the site but doesn't attach them to a teacher, series or message, so an image here wouldn't show anywhere yet.
+- **A live check** of the grown content on a Proclaim 11 site: import, render every state, remove.
+- **ARS cataloguing** comes after the first GitHub release. It needs a category and update stream created in the ARS admin, which has no API for them.
 
 ## License
 
