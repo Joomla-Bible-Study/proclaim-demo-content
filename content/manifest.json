@@ -15,6 +15,14 @@
             "title": "Teaching Elder",
             "information": "Marcus teaches through Scripture verse by verse, drawing out how ancient texts speak directly into modern life. He is especially drawn to the New Testament letters and their practical instruction for community life.",
             "published": 1
+        },
+        {
+            "id": 3,
+            "teachername": "Sam Whitfield",
+            "alias": "sam-whitfield",
+            "title": "Young Adults Pastor",
+            "information": "Sam leads the young adults ministry at the Hillside Campus. Most of the people he teaches are in their first jobs, first apartments or first years of marriage, so he keeps returning to one question: what does following Jesus look like on an ordinary weekday?",
+            "published": 1
         }
     ],
     "series": [
@@ -25,6 +33,26 @@
             "teacher_id": 1,
             "description": "A four-part series on the foundations of the Christian life: what faith is, how prayer shapes us, what it means to grow through discipleship, and how to remain steadfast when it's hard.",
             "published": 1
+        },
+        {
+            "id": 2,
+            "series_text": "Psalms for Ordinary Days",
+            "alias": "psalms-for-ordinary-days",
+            "teacher_id": 2,
+            "description": "A two-part series reading the Psalms as prayers for ordinary weeks: one for the long night, and one for the morning that follows it.",
+            "published": 1
+        }
+    ],
+    "locations": [
+        {
+            "id": 1,
+            "location_text": "Riverbend Campus",
+            "published": 1
+        },
+        {
+            "id": 2,
+            "location_text": "Hillside Campus",
+            "published": 1
         }
     ],
     "messages": [
@@ -34,14 +62,22 @@
             "alias": "the-foundation-of-faith",
             "studydate": "2026-01-04 09:00:00",
             "series_id": 1,
-            "teacher_ids": [1],
-            "scriptures": [
-                {"reference_text": "Hebrews 11:1-6", "bible_version": "kjv"}
+            "teacher_ids": [
+                1
             ],
-            "topics": ["JBS_TOP_FAITH"],
+            "scriptures": [
+                {
+                    "reference_text": "Hebrews 11:1-6",
+                    "bible_version": "kjv"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_FAITH"
+            ],
             "published": 1,
-            "studyintro": "What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.",
-            "studytext": "What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.\n\nHebrews 11 opens with a definition before it opens with examples: faith is the substance of things hoped for, the evidence of things not seen. That ordering matters. Before we're given a single name — Abel, Enoch, Noah — we're given the shape faith takes in a life. It isn't a feeling that arrives and then fades. It's a settled confidence that acts on what God has said, even before the outcome is visible.\n\nVerse 6 goes further: without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who seek him. Two beliefs, held together — that God is there, and that God responds. Drop either one and what's left isn't faith; it's either abstract theism or wishful thinking.\n\nThe practical question this leaves us with isn't \"do I have enough faith,\" as though it were a quantity to accumulate, but \"what am I actually trusting God for right now, that I cannot yet see the outcome of?\" That's where this series begins, because everything that follows — prayer, discipleship, endurance — grows out of this same soil."
+            "studyintro": "<p>What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.</p>",
+            "studytext": "<p><em>Video: \"Amazing Grace,\" performed by \"The President's Own\" United States Marine Band on its 2016 tour, from the band's YouTube channel.</em></p><p>What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.</p><p>Hebrews 11 opens with a definition before it opens with examples: faith is the substance of things hoped for, the evidence of things not seen. That ordering matters. Before we're given a single name — Abel, Enoch, Noah — we're given the shape faith takes in a life. It isn't a feeling that arrives and then fades. It's a settled confidence that acts on what God has said, even before the outcome is visible.</p><p>Verse 6 goes further: without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who seek him. Two beliefs, held together — that God is there, and that God responds. Drop either one and what's left isn't faith; it's either abstract theism or wishful thinking.</p><p>The practical question this leaves us with isn't \"do I have enough faith,\" as though it were a quantity to accumulate, but \"what am I actually trusting God for right now, that I cannot yet see the outcome of?\" That's where this series begins, because everything that follows — prayer, discipleship, endurance — grows out of this same soil.</p>",
+            "location_id": 1
         },
         {
             "id": 2,
@@ -49,14 +85,24 @@
             "alias": "a-life-of-prayer",
             "studydate": "2026-01-11 09:00:00",
             "series_id": 1,
-            "teacher_ids": [1, 2],
-            "scriptures": [
-                {"reference_text": "Luke 11:1-13", "bible_version": "kjv"}
+            "teacher_ids": [
+                1,
+                2
             ],
-            "topics": ["JBS_TOP_PRAYER", "JBS_TOP_WORSHIP"],
+            "scriptures": [
+                {
+                    "reference_text": "Luke 11:1-13",
+                    "bible_version": "kjv"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_PRAYER",
+                "JBS_TOP_WORSHIP"
+            ],
             "published": 1,
-            "studyintro": "The disciples' request wasn't \"teach us what to believe\" but \"teach us to pray.\" They had watched Jesus pray and wanted whatever it was that shaped him.",
-            "studytext": "The disciples' request wasn't \"teach us what to believe\" but \"teach us to pray.\" They had watched Jesus pray and wanted whatever it was that shaped him.\n\nWhat he gives them in Luke 11 is short — a handful of lines, not a system. Father, hallowed be your name. Your kingdom come. Give us each day our daily bread. Forgive us, as we forgive. Lead us not into temptation. It reads less like a formula to recite and more like a set of postures: dependence, trust, forgiveness offered before it's demanded back.\n\nJesus doesn't stop at the words, though. He follows the prayer with a story about a persistent neighbor knocking at midnight, and then a promise: ask, and it will be given; seek, and you will find; knock, and the door will be opened. Not because God needs to be worn down like a reluctant neighbor, but because — as the passage's last line makes clear — if we, being imperfect, know how to give good gifts to our children, how much more will our Father give the Holy Spirit to those who ask.\n\nPrayer, in other words, isn't primarily a technique for getting things. It's the ordinary way a dependent person stays in relationship with the God who is already inclined to give good things. That reframes the whole practice: not \"am I praying correctly enough to get results,\" but \"am I staying close enough to keep asking.\""
+            "studyintro": "<p>The disciples' request wasn't \"teach us what to believe\" but \"teach us to pray.\" They had watched Jesus pray and wanted whatever it was that shaped him.</p>",
+            "studytext": "<p>The disciples' request wasn't \"teach us what to believe\" but \"teach us to pray.\" They had watched Jesus pray and wanted whatever it was that shaped him.</p><p>What he gives them in Luke 11 is short — a handful of lines, not a system. Father, hallowed be your name. Your kingdom come. Give us each day our daily bread. Forgive us, as we forgive. Lead us not into temptation. It reads less like a formula to recite and more like a set of postures: dependence, trust, forgiveness offered before it's demanded back.</p><p>Jesus doesn't stop at the words, though. He follows the prayer with a story about a persistent neighbor knocking at midnight, and then a promise: ask, and it will be given; seek, and you will find; knock, and the door will be opened. Not because God needs to be worn down like a reluctant neighbor, but because — as the passage's last line makes clear — if we, being imperfect, know how to give good gifts to our children, how much more will our Father give the Holy Spirit to those who ask.</p><p>Prayer, in other words, isn't primarily a technique for getting things. It's the ordinary way a dependent person stays in relationship with the God who is already inclined to give good things. That reframes the whole practice: not \"am I praying correctly enough to get results,\" but \"am I staying close enough to keep asking.\"</p>",
+            "location_id": 1
         },
         {
             "id": 3,
@@ -64,14 +110,24 @@
             "alias": "growing-through-discipleship",
             "studydate": "2026-01-18 09:00:00",
             "series_id": 1,
-            "teacher_ids": [2],
-            "scriptures": [
-                {"reference_text": "1 John 4:7-12", "bible_version": "kjv"}
+            "teacher_ids": [
+                2
             ],
-            "topics": ["JBS_TOP_LOVE", "JBS_TOP_GODS_LOVE"],
+            "scriptures": [
+                {
+                    "reference_text": "1 John 4:7-12",
+                    "bible_version": "kjv"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_LOVE",
+                "JBS_TOP_GODS_LOVE",
+                "JBS_TOP_DISCIPLESHIP"
+            ],
             "published": 0,
-            "studyintro": "John doesn't leave love as an abstraction. He roots it in something that already happened — God sent his Son — and then makes it a test: whoever does not love does not know God.",
-            "studytext": "John doesn't leave love as an abstraction. He roots it in something that already happened — God sent his Son — and then makes it a test: whoever does not love does not know God.\n\nThis passage is doing something specific in the structure of 1 John. Love isn't presented as one virtue among many for a mature believer to eventually add to a list. It's presented as the evidence that a person actually knows God at all — because, as verse 8 puts it plainly, God is love. Not merely that God is loving as one attribute alongside others, but that love is definitional to who he is.\n\nVerse 10 is the hinge: love isn't that we loved God, but that he loved us, and sent his Son. This matters because it removes love from the category of achievement. We are not first told to love better and then, having succeeded, made worthy of God's love. The order runs the other way. His love comes first, unearned, and ours is a response — \"we love, because he first loved us,\" as the chapter goes on to say.\n\nDiscipleship, then, isn't primarily about acquiring more information or more discipline. It's about being shaped by a love already given, until loving others stops being effortful performance and starts being the natural overflow of someone who has actually received something."
+            "studyintro": "<p>John doesn't leave love as an abstraction. He roots it in something that already happened — God sent his Son — and then makes it a test: whoever does not love does not know God.</p>",
+            "studytext": "<p>John doesn't leave love as an abstraction. He roots it in something that already happened — God sent his Son — and then makes it a test: whoever does not love does not know God.</p><p>This passage is doing something specific in the structure of 1 John. Love isn't presented as one virtue among many for a mature believer to eventually add to a list. It's presented as the evidence that a person actually knows God at all — because, as verse 8 puts it plainly, God is love. Not merely that God is loving as one attribute alongside others, but that love is definitional to who he is.</p><p>Verse 10 is the hinge: love isn't that we loved God, but that he loved us, and sent his Son. This matters because it removes love from the category of achievement. We are not first told to love better and then, having succeeded, made worthy of God's love. The order runs the other way. His love comes first, unearned, and ours is a response — \"we love, because he first loved us,\" as the chapter goes on to say.</p><p>Discipleship, then, isn't primarily about acquiring more information or more discipline. It's about being shaped by a love already given, until loving others stops being effortful performance and starts being the natural overflow of someone who has actually received something.</p>",
+            "location_id": 1
         },
         {
             "id": 4,
@@ -79,14 +135,93 @@
             "alias": "steadfast-in-trials",
             "studydate": "2025-06-15 09:00:00",
             "series_id": 1,
-            "teacher_ids": [1],
-            "scriptures": [
-                {"reference_text": "James 1:2-8", "bible_version": "kjv"}
+            "teacher_ids": [
+                1
             ],
-            "topics": ["JBS_TOP_FAITH"],
+            "scriptures": [
+                {
+                    "reference_text": "James 1:2-8",
+                    "bible_version": "kjv"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_FAITH"
+            ],
             "published": 2,
-            "studyintro": "James doesn't tell his readers to feel joyful about trials. He tells them to count it as joy — a decision, not an emotion — because of what the trial is producing.",
-            "studytext": "James doesn't tell his readers to feel joyful about trials. He tells them to count it as joy — a decision, not an emotion — because of what the trial is producing.\n\nThe logic of the passage runs forward from cause to effect: the testing of your faith produces patience, and patience, allowed to finish its work, leaves a person lacking nothing. Trials aren't treated as random obstacles to survive but as a process with a purpose, provided endurance is allowed to run its full course rather than being shortcut.\n\nThen the passage pivots to a specific need that trials expose: wisdom. If anyone lacks wisdom — and difficulty has a way of revealing exactly how much we lack — let him ask of God, who gives to all generously and without reproach. No qualifying exam, no minimum faith requirement to clear before asking is allowed. Just a straightforward instruction to ask.\n\nThe warning that follows, about the one who doubts being like a wave tossed by the wind, isn't there to shame uncertainty. It's there to describe what happens when a request for wisdom is made half-heartedly, hedging on whether God actually answers. This older message closes out the series where it began — back at that same foundational question of Hebrews 11: do we actually believe God responds to those who seek him?"
+            "studyintro": "<p>James doesn't tell his readers to feel joyful about trials. He tells them to count it as joy — a decision, not an emotion — because of what the trial is producing.</p>",
+            "studytext": "<p>James doesn't tell his readers to feel joyful about trials. He tells them to count it as joy — a decision, not an emotion — because of what the trial is producing.</p><p>The logic of the passage runs forward from cause to effect: the testing of your faith produces patience, and patience, allowed to finish its work, leaves a person lacking nothing. Trials aren't treated as random obstacles to survive but as a process with a purpose, provided endurance is allowed to run its full course rather than being shortcut.</p><p>Then the passage pivots to a specific need that trials expose: wisdom. If anyone lacks wisdom — and difficulty has a way of revealing exactly how much we lack — let him ask of God, who gives to all generously and without reproach. No qualifying exam, no minimum faith requirement to clear before asking is allowed. Just a straightforward instruction to ask.</p><p>The warning that follows, about the one who doubts being like a wave tossed by the wind, isn't there to shame uncertainty. It's there to describe what happens when a request for wisdom is made half-heartedly, hedging on whether God actually answers. This older message closes out the series where it began — back at that same foundational question of Hebrews 11: do we actually believe God responds to those who seek him?</p>",
+            "location_id": 1
+        },
+        {
+            "id": 5,
+            "studytitle": "When the Night Is Long",
+            "alias": "when-the-night-is-long",
+            "studydate": "2026-02-01 09:00:00",
+            "series_id": 2,
+            "location_id": 1,
+            "teacher_ids": [
+                2
+            ],
+            "scriptures": [
+                {
+                    "reference_text": "Psalm 42:1-43:5",
+                    "bible_version": "web"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_HARDSHIP_OF_LIFE",
+                "JBS_TOP_EMOTIONS"
+            ],
+            "published": 1,
+            "studyintro": "<p>Psalms 42 and 43 belong together: one prayer, split in two, held together by a refrain the psalmist keeps repeating to himself. Why are you in despair, my soul? Hope in God.</p>",
+            "studytext": "<p>The psalm opens with thirst. As the deer pants for the water brooks, so my soul pants after you, God. It is not the prayer of someone who feels close to God, but of someone who remembers being close: who once led the crowd to the house of God with shouts of joy, and now hears only people asking, where is your God?</p><p>What stands out is how honest it is. Tears have been his food day and night; deep calls to deep, and all God's waves have rolled over him. Scripture gives words to the long night, not only to the bright morning, and prays them without embarrassment.</p><p>And yet three times the same refrain returns: why are you in despair, my soul? Hope in God, for I shall still praise him. It isn't a feeling switched on by force. It is a person talking to his own soul, reminding it of what is true when it can't yet feel it.</p><p>Psalm 43 ends with a request, send out your light and your truth and let them lead me, and with a hope that is not yet a celebration: I will go to the altar of God, to God, my exceeding joy. If your week feels like Psalm 42, this is a prayer you are allowed to pray, and a refrain you are allowed to repeat until morning comes.</p>"
+        },
+        {
+            "id": 6,
+            "studytitle": "A Song for the Morning",
+            "alias": "a-song-for-the-morning",
+            "studydate": "2026-02-08 09:00:00",
+            "series_id": 2,
+            "location_id": 1,
+            "teacher_ids": [
+                2
+            ],
+            "scriptures": [
+                {
+                    "reference_text": "Psalm 5",
+                    "bible_version": "web"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_WORSHIP",
+                "JBS_TOP_PRAYER"
+            ],
+            "published": 1,
+            "studyintro": "<p>Psalm 5 is a morning prayer. In the morning you will hear my voice; in the morning I will lay my requests before you, and will watch expectantly.</p>",
+            "studytext": "<p>There is something deliberate about where this psalm puts prayer: first. Before the day's work, before the news, before anyone else's requests, David brings his own words to God, and then does the thing we often skip. He waits and watches.</p><p>The middle of the psalm is more honest than we might expect from a morning song. It names people who speak falsely and the harm they do, and asks God to deal with them justly. Morning prayer, it turns out, isn't about pretending everything is fine. It is about bringing everything, including what troubles us, to the one who judges rightly.</p><p>The psalm ends not with the problem solved but with a picture of refuge: let all those who take refuge in you rejoice; you will surround the righteous with favor as with a shield. The posture it teaches is simple enough to start tomorrow. Speak, lay it out, and watch for what God will do.</p>"
+        },
+        {
+            "id": 7,
+            "studytitle": "Faith at Work",
+            "alias": "faith-at-work",
+            "studydate": "2026-02-15 09:00:00",
+            "location_id": 2,
+            "teacher_ids": [
+                3
+            ],
+            "scriptures": [
+                {
+                    "reference_text": "Colossians 3:17-4:1",
+                    "bible_version": "web"
+                }
+            ],
+            "topics": [
+                "JBS_TOP_WORKPLACE_ISSUES",
+                "JBS_TOP_CHRISTIAN_VALUES"
+            ],
+            "published": 1,
+            "studyintro": "<p>Whatever you do, in word or in deed, do all in the name of the Lord Jesus. Paul leaves no part of the week outside of faith, Monday morning included.</p>",
+            "studytext": "<p>Colossians 3:17 sets the frame before any specific instruction is given: whatever you do, in word or in deed, do it in the name of the Lord Jesus, giving thanks. It is a sweeping sentence. There is no kind of work that sits outside it.</p><p>Paul then speaks to the households and workplaces of his own day, and his words to workers are striking: whatever you do, work heartily, as for the Lord and not for people. The quality of our work, and its honesty when no one is watching, becomes part of our worship.</p><p>He speaks to those with authority too. Masters are to give their workers what is just and fair, knowing that they also have a Master in heaven. Faith at work is not only a call to diligence; it is a call to fairness from anyone who holds power over someone else's livelihood.</p><p>For most of us, the place where faith is tested and shown is not a stage but a desk, a shop floor, a classroom or a kitchen. So this message ends with a practical question for the week ahead: what would it look like to do one ordinary task, this week, as if for the Lord?</p>"
         }
     ],
     "mediafiles": [
@@ -94,15 +229,15 @@
             "study_id": 1,
             "server_name": "Legacy YouTube",
             "params": {
-                "filename": "TODO-REPLACE-WITH-A-REAL-PUBLIC-YOUTUBE-URL",
+                "filename": "https://www.youtube.com/watch?v=aKp8S_ch-MM",
                 "size": 5000000,
                 "mime_type": "video/mp4",
                 "media_hours": "00",
-                "media_minutes": "28",
+                "media_minutes": "04",
                 "media_seconds": "00",
                 "link_type": "0",
                 "player": "1",
-                "popup": "3"
+                "popup": "2"
             }
         }
     ]
