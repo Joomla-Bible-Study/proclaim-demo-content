@@ -7,8 +7,8 @@
  *
  * Usage:
  *   php build/build-archive.php --check            check the content only
- *   php build/build-archive.php 11.0.0             check, then build dist/proclaim-demo-content-11.0.0.zip
- *   php build/build-archive.php 11.0.0 --draft     the same, allowing placeholder media (never for a release)
+ *   php build/build-archive.php 1.0.0              check, then build dist/proclaim-demo-content-1.0.0.zip
+ *   php build/build-archive.php 1.0.0 --draft      the same, allowing placeholder media (never for a release)
  *
  * The rules mirror Cwmcontentimporter and Cwmdemocontentfetcher on
  * Proclaim's 11.0.0-dev branch, so a payload that passes here is one the

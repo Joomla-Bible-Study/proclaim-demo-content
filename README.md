@@ -4,7 +4,7 @@ Opt-in demo content for a fresh [Proclaim](https://github.com/Joomla-Bible-Study
 
 ## Why this is a separate repository
 
-Demo content needs real images, and a demo worth opting into is easily 1–2 MB. Proclaim's own repository — and the package downloaded by every existing site on every update — should not carry that. Content here is a **build/runtime input**, not shipped code: Proclaim references a release of this repo by version and checksum, with nothing pinned and no submodule link added to the existing `lib_cwmscripture` → `CWMScriptureLinks` → `Proclaim` chain.
+Demo content needs real images, and a demo worth opting into is easily 1–2 MB. Proclaim's own repository — and the package downloaded by every existing site on every update — should not carry that. Content here is a **build/runtime input**, not shipped code: Proclaim pins one release of this repo by URL and checksum, with no submodule link added to the existing `lib_cwmscripture` → `CWMScriptureLinks` → `Proclaim` chain.
 
 ## Format
 
@@ -14,7 +14,7 @@ Demo content needs real images, and a demo worth opting into is easily 1–2 MB.
 
 ## Versioning
 
-Tagged against the Proclaim schema version it was authored against (e.g. `v11.0.0`), not a single moving "latest" — schema drift between what an archive expects and what an older Proclaim install has is the reason. The setup wizard requests the newest release compatible with the installed schema, not simply the newest tag.
+Releases have their own semantic version, starting at `v1.0.0`, independent of Proclaim's. Each Proclaim release pins exactly one release of this repository, by URL and sha256, in `Cwmdemocontentfetcher::PINNED_RELEASE`. The setup wizard downloads that release and nothing else, so a new release here reaches sites only when a Proclaim release pins it. Each release's notes say which Proclaim version it was checked against, because the payload follows that version's importer rules.
 
 ## Distribution
 
@@ -24,7 +24,7 @@ Released as a GitHub release asset and catalogued in Akeeba Release System (ARS)
 
 ```bash
 php build/build-archive.php --check           # check content/manifest.json
-php build/build-archive.php 11.0.0            # check, then build dist/proclaim-demo-content-11.0.0.zip
+php build/build-archive.php 1.0.0             # check, then build dist/proclaim-demo-content-1.0.0.zip
 ```
 
 The checks mirror the rules of Proclaim 11's importer and setup-wizard fetcher, so content that passes is content a site accepts, apart from what only a live site can tell: a title or alias it already has, or a topic or server it lacks. `--draft` builds with placeholder media, never for a release.
