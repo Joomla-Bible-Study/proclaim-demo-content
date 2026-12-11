@@ -37,13 +37,21 @@ See [Joomla-Bible-Study/Proclaim#2178](https://github.com/Joomla-Bible-Study/Pro
 
 The content: three fictional teachers, two campuses, a four-message series and a two-message series on the Psalms, and a standalone message at the second campus. Together they show a co-taught message, an unpublished and an archived one, ten topics in use, and references that cross chapters.
 
-Still open before the first release:
+For the first release:
 
-- **Video.** `mediafiles[0].params.filename` is a placeholder. YouTube is the only media type this set demonstrates, by decision, so it needs real, rights-clear public videos that will stay up.
-- **Images.** Proclaim 11's importer copies `files[]` into the site but doesn't attach them to a teacher, series or message, so an image here wouldn't show anywhere yet.
-- **A live check** of the grown content on a Proclaim 11 site: import, render every state, remove.
+- **Video.** One YouTube video, on "The Foundation of Faith", playing inline. YouTube is the only media type this set demonstrates, by decision. See [Credits](#credits).
+- **No images.** Proclaim 11's importer copies `files[]` into the site but doesn't attach them to a teacher, series or message ([Proclaim#2553](https://github.com/Joomla-Bible-Study/Proclaim/issues/2553)), so this release ships none.
+- **Live-checked** on Proclaim 11 (11.0.0-dev), Joomla 6.1.4, with CWM Scripture library 1.1.33. The set imported, rendered and was removed cleanly. References that cross chapters show correctly.
 - **ARS cataloguing** comes after the first GitHub release. It needs a category and update stream created in the ARS admin, which has no API for them.
+
+## Credits
+
+**Video:** "Amazing Grace", performed by "The President's Own" United States Marine Band on its 2016 tour. It's embedded from the band's official YouTube channel, not copied or re-hosted.
+
+The credit is the first paragraph of the message's text, because Proclaim's media records have no credit field yet ([Proclaim#2554](https://github.com/Joomla-Bible-Study/Proclaim/issues/2554)). Proclaim's simple mode doesn't show message text, so on a simple-mode site the credit isn't visible.
+
+For the same reason, this release leaves out a clip whose terms require a notice next to the player.
 
 ## License
 
-GNU General Public License v2 or later — see [LICENSE](LICENSE). Demo content authored for this repository is original and fictional; it does not represent any real person, sermon, or organization.
+GNU General Public License v2 or later — see [LICENSE](LICENSE). Demo content authored for this repository is original and fictional; it does not represent any real person, sermon, or organization. The embedded video isn't part of this repository and belongs to its publisher; see [Credits](#credits).
