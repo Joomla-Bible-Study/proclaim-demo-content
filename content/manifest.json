@@ -6,7 +6,8 @@
             "alias": "rebecca-lawson",
             "title": "Pastor of Discipleship",
             "information": "Rebecca has served in pastoral ministry for over a decade, with a particular focus on helping believers build sustainable habits of prayer and study. She holds that the Christian life is less about a single moment of decision and more about a long walk of ordinary faithfulness.",
-            "published": 1
+            "published": 1,
+            "image": "images/biblestudy/teachers/demo-rebecca-lawson.png"
         },
         {
             "id": 2,
@@ -14,7 +15,8 @@
             "alias": "marcus-chen",
             "title": "Teaching Elder",
             "information": "Marcus teaches through Scripture verse by verse, drawing out how ancient texts speak directly into modern life. He is especially drawn to the New Testament letters and their practical instruction for community life.",
-            "published": 1
+            "published": 1,
+            "image": "images/biblestudy/teachers/demo-marcus-chen.png"
         },
         {
             "id": 3,
@@ -22,7 +24,8 @@
             "alias": "sam-whitfield",
             "title": "Young Adults Pastor",
             "information": "Sam leads the young adults ministry at the Hillside Campus. Most of the people he teaches are in their first jobs, first apartments or first years of marriage, so he keeps returning to one question: what does following Jesus look like on an ordinary weekday?",
-            "published": 1
+            "published": 1,
+            "image": "images/biblestudy/teachers/demo-sam-whitfield.png"
         }
     ],
     "series": [
@@ -32,7 +35,8 @@
             "alias": "growing-in-faith",
             "teacher_id": 1,
             "description": "A four-part series on the foundations of the Christian life: what faith is, how prayer shapes us, what it means to grow through discipleship, and how to remain steadfast when it's hard.",
-            "published": 1
+            "published": 1,
+            "image": "images/biblestudy/series/demo-growing-in-faith.png"
         },
         {
             "id": 2,
@@ -40,7 +44,8 @@
             "alias": "psalms-for-ordinary-days",
             "teacher_id": 2,
             "description": "A two-part series reading the Psalms as prayers for ordinary weeks: one for the long night, and one for the morning that follows it.",
-            "published": 1
+            "published": 1,
+            "image": "images/biblestudy/series/demo-psalms-for-ordinary-days.png"
         }
     ],
     "locations": [
@@ -76,7 +81,7 @@
             ],
             "published": 1,
             "studyintro": "<p>What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.</p>",
-            "studytext": "<p><em>Video: \"Amazing Grace,\" performed by \"The President's Own\" United States Marine Band on its 2016 tour, from the band's YouTube channel.</em></p><p>What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.</p><p>Hebrews 11 opens with a definition before it opens with examples: faith is the substance of things hoped for, the evidence of things not seen. That ordering matters. Before we're given a single name — Abel, Enoch, Noah — we're given the shape faith takes in a life. It isn't a feeling that arrives and then fades. It's a settled confidence that acts on what God has said, even before the outcome is visible.</p><p>Verse 6 goes further: without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who seek him. Two beliefs, held together — that God is there, and that God responds. Drop either one and what's left isn't faith; it's either abstract theism or wishful thinking.</p><p>The practical question this leaves us with isn't \"do I have enough faith,\" as though it were a quantity to accumulate, but \"what am I actually trusting God for right now, that I cannot yet see the outcome of?\" That's where this series begins, because everything that follows — prayer, discipleship, endurance — grows out of this same soil.</p>",
+            "studytext": "<p>What does it actually mean to have faith? Not a vague optimism, but the confident assurance the writer of Hebrews describes — substance for what we hope for, evidence for what we cannot yet see.</p><p>Hebrews 11 opens with a definition before it opens with examples: faith is the substance of things hoped for, the evidence of things not seen. That ordering matters. Before we're given a single name — Abel, Enoch, Noah — we're given the shape faith takes in a life. It isn't a feeling that arrives and then fades. It's a settled confidence that acts on what God has said, even before the outcome is visible.</p><p>Verse 6 goes further: without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who seek him. Two beliefs, held together — that God is there, and that God responds. Drop either one and what's left isn't faith; it's either abstract theism or wishful thinking.</p><p>The practical question this leaves us with isn't \"do I have enough faith,\" as though it were a quantity to accumulate, but \"what am I actually trusting God for right now, that I cannot yet see the outcome of?\" That's where this series begins, because everything that follows — prayer, discipleship, endurance — grows out of this same soil.</p>",
             "location_id": 1
         },
         {
@@ -237,8 +242,48 @@
                 "media_seconds": "00",
                 "link_type": "0",
                 "player": "1",
-                "popup": "2"
+                "popup": "2",
+                "credit": "Video: \"Amazing Grace,\" performed by \"The President's Own\" United States Marine Band on its 2016 tour, from the band's YouTube channel."
             }
+        },
+        {
+            "study_id": 2,
+            "server_name": "Legacy YouTube",
+            "params": {
+                "filename": "https://www.youtube.com/watch?v=hwC0CQy9vZg",
+                "size": 5000000,
+                "mime_type": "video/mp4",
+                "media_hours": "00",
+                "media_minutes": "00",
+                "media_seconds": "58",
+                "link_type": "0",
+                "player": "1",
+                "popup": "2",
+                "credit": "Video: \"The Lord's Prayer\" from JESUS, courtesy of Jesus Film Project® (www.jesusfilm.org).",
+                "credit_url": "https://www.jesusfilm.org"
+            }
+        }
+    ],
+    "files": [
+        {
+            "source": "images/teacher-rebecca-lawson.png",
+            "dest": "images/biblestudy/teachers/demo-rebecca-lawson.png"
+        },
+        {
+            "source": "images/teacher-marcus-chen.png",
+            "dest": "images/biblestudy/teachers/demo-marcus-chen.png"
+        },
+        {
+            "source": "images/teacher-sam-whitfield.png",
+            "dest": "images/biblestudy/teachers/demo-sam-whitfield.png"
+        },
+        {
+            "source": "images/series-growing-in-faith.png",
+            "dest": "images/biblestudy/series/demo-growing-in-faith.png"
+        },
+        {
+            "source": "images/series-psalms-for-ordinary-days.png",
+            "dest": "images/biblestudy/series/demo-psalms-for-ordinary-days.png"
         }
     ]
 }

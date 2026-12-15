@@ -10,7 +10,7 @@ Demo content needs real images, and a demo worth opting into is easily 1–2 MB.
 
 `content/manifest.json` is the exact payload [`Cwmcontentimporter`](https://github.com/Joomla-Bible-Study/Proclaim/blob/11.0.0-dev/admin/src/Lib/Cwmcontentimporter.php) accepts on Proclaim 11: the sections `teachers`, `series`, `locations`, `messages`, `mediafiles` and `files`, each a list of plain objects. Entries refer to each other by a source `id` that only means something inside this file; the importer maps every one to a new row. Importing is additive and tracked: every row and file it creates is recorded in Proclaim's import-set manifest, so the set can be found again and removed cleanly.
 
-`content/images/` holds the images that `files[]` entries copy into the site, the only binary content this repo ships. Video is demonstrated by YouTube link, never bundled.
+`content/images/` holds the images that `files[]` entries copy into the site, the only binary content this repo ships. A teacher's or series' `image` names the `dest` of one of those entries; on import Proclaim copies it into the record's own folder and makes its thumbnail. Every image is drawn by `build/make-images.php` from plain shapes: original artwork, with no photographs and no fonts. The teachers are fictional, so their pictures are illustrated figures, never photos of a real person. Video is demonstrated by YouTube link, never bundled.
 
 ## Versioning
 
@@ -24,7 +24,8 @@ Released as a GitHub release asset and catalogued in Akeeba Release System (ARS)
 
 ```bash
 php build/build-archive.php --check           # check content/manifest.json
-php build/build-archive.php 1.0.0             # check, then build dist/proclaim-demo-content-1.0.0.zip
+php build/build-archive.php 1.1.0             # check, then build dist/proclaim-demo-content-1.1.0.zip
+php build/make-images.php                     # redraw content/images/ (same bytes each run)
 ```
 
 The checks mirror the rules of Proclaim 11's importer and setup-wizard fetcher, so content that passes is content a site accepts, apart from what only a live site can tell: a title or alias it already has, or a topic or server it lacks. `--draft` builds with placeholder media, never for a release.
@@ -37,21 +38,22 @@ See [Joomla-Bible-Study/Proclaim#2178](https://github.com/Joomla-Bible-Study/Pro
 
 The content: three fictional teachers, two campuses, a four-message series and a two-message series on the Psalms, and a standalone message at the second campus. Together they show a co-taught message, an unpublished and an archived one, ten topics in use, and references that cross chapters.
 
-For the first release:
+Release 1.1.0:
 
-- **Video.** One YouTube video, on "The Foundation of Faith", playing inline. YouTube is the only media type this set demonstrates, by decision. See [Credits](#credits).
-- **No images.** Proclaim 11's importer copies `files[]` into the site but doesn't attach them to a teacher, series or message ([Proclaim#2553](https://github.com/Joomla-Bible-Study/Proclaim/issues/2553)), so this release ships none.
-- **Live-checked** on Proclaim 11 (11.0.0-dev), Joomla 6.1.4, with CWM Scripture library 1.1.33. The set imported, rendered and was removed cleanly. References that cross chapters show correctly.
-- **ARS cataloguing** comes after the first GitHub release. It needs a category and update stream created in the ARS admin, which has no API for them.
+- **Images.** Each teacher and series has an illustrated image, linked on import (Proclaim 11 imports images since [Proclaim#2553](https://github.com/Joomla-Bible-Study/Proclaim/issues/2553)). Messages have none.
+- **Video.** Two YouTube videos, playing inline: one on "The Foundation of Faith" and one on "A Life of Prayer". YouTube is the only media type this set demonstrates, by decision. Each carries its credit in the media file's own credit field, shown under the player. See [Credits](#credits).
+- **Live-checked** on Proclaim 11 (11.0.0-dev), Joomla 6.1, with CWM Scripture library 1.1.33. The set imported, showed both credits under their players in simple mode, and was removed cleanly: rows, image folders and page views.
+- **ARS cataloguing** still waits on a category and update stream created in the ARS admin, which has no API for them.
+
+Release 1.0.0 had one video, its credit in the message text, and no images.
 
 ## Credits
 
-**Video:** "Amazing Grace", performed by "The President's Own" United States Marine Band on its 2016 tour. It's embedded from the band's official YouTube channel, not copied or re-hosted.
+Both credits are in the media files' credit field, so Proclaim shows them directly under the player in simple and full mode ([Proclaim#2554](https://github.com/Joomla-Bible-Study/Proclaim/issues/2554)).
 
-The credit is the first paragraph of the message's text, because Proclaim's media records have no credit field yet ([Proclaim#2554](https://github.com/Joomla-Bible-Study/Proclaim/issues/2554)). Proclaim's simple mode doesn't show message text, so on a simple-mode site the credit isn't visible.
-
-For the same reason, this release leaves out a clip whose terms require a notice next to the player.
+- **"Amazing Grace"**, performed by "The President's Own" United States Marine Band on its 2016 tour. It's embedded from the band's official YouTube channel, not copied or re-hosted.
+- **"The Lord's Prayer"**, a clip from *JESUS*, embedded from Jesus Film Project®'s official YouTube channel. Its [terms](https://www.jesusfilm.org/terms) allow embedding for ministry purposes, free of charge, with a clear notice next to the video that names Jesus Film as the source and links to www.jesusfilm.org. The credit does exactly that. They may ask for an embed to be removed, and a later release would drop it.
 
 ## License
 
-GNU General Public License v2 or later — see [LICENSE](LICENSE). Demo content authored for this repository is original and fictional; it does not represent any real person, sermon, or organization. The embedded video isn't part of this repository and belongs to its publisher; see [Credits](#credits).
+GNU General Public License v2 or later — see [LICENSE](LICENSE). Demo content authored for this repository is original and fictional; it does not represent any real person, sermon, or organization. The embedded videos aren't part of this repository and belong to their publishers; see [Credits](#credits).

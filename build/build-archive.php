@@ -47,8 +47,12 @@ const LEGACY_SERVERS = ['Legacy YouTube', 'Legacy MP3', 'Legacy PDF'];
 const MEDIA_PARAMS = [
     'filename', 'size', 'mime_type', 'media_hours', 'media_minutes', 'media_seconds',
     'link_type', 'player', 'popup', 'media_image', 'mediacode', 'playerwidth', 'playerheight',
-    'autostart', 'special',
+    'autostart', 'special', 'credit', 'credit_url',
 ];
+
+// CwmmediaCredit::MAX_TEXT and MAX_URL.
+const CREDIT_MAX_TEXT = 255;
+const CREDIT_MAX_URL  = 2048;
 
 // What the setup wizard's own sample content creates. A site that has both would refuse the import.
 const RESERVED_TITLES  = ['Sample Series', 'Welcome to Proclaim'];
@@ -179,6 +183,8 @@ function check(array $payload, bool $draft, Problems $problems): array
             $problems->add("mediafiles[$i].params.$key is not a key the importer accepts.");
         }
 
+        creditProblems($params, "mediafiles[$i]", $problems);
+
         $url = (string) ($params['filename'] ?? '');
 
         if (!$draft && (str_contains($url, 'TODO') || !preg_match('#^https://#', $url))) {
@@ -189,6 +195,25 @@ function check(array $payload, bool $draft, Problems $problems): array
             && !preg_match('#^https://(www\.)?(youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}#', $url)
         ) {
             $problems->add("mediafiles[$i] is on Legacy YouTube, so its filename must be a YouTube video URL.");
+        }
+    }
+
+    // Cwmcontentimporter::validateImages(): an image must be the dest of one of this payload's files[].
+    $placed = [];
+
+    foreach ($payload['files'] ?? [] as $file) {
+        $placed[(string) ($file['dest'] ?? '')] = true;
+    }
+
+    foreach (['teachers', 'series', 'messages'] as $section) {
+        foreach ($payload[$section] ?? [] as $i => $entry) {
+            if (!array_key_exists('image', $entry) || $entry['image'] === '' || $entry['image'] === null) {
+                continue;
+            }
+
+            if (!is_string($entry['image']) || !isset($placed[$entry['image']])) {
+                $problems->add("{$section}[$i].image must be the dest of one of this payload's files[].");
+            }
         }
     }
 
@@ -235,6 +260,59 @@ function check(array $payload, bool $draft, Problems $problems): array
     }
 
     return array_values(array_unique($sources));
+}
+
+/**
+ * Checks a media file's credit the way Cwmcontentimporter does: plain text that
+ * CwmmediaCredit::cleanText() would leave unchanged, and an https link only
+ * beside a credit.
+ *
+ * @param   array<string, mixed>  $params    The media file's params
+ * @param   string                $where     Names the media file in a problem
+ * @param   Problems              $problems  Collects what is wrong
+ *
+ * @return  void
+ */
+function creditProblems(array $params, string $where, Problems $problems): void
+{
+    if (array_key_exists('credit', $params)) {
+        $credit = $params['credit'];
+
+        $clean = is_string($credit)
+            && $credit !== ''
+            && mb_strlen($credit) <= CREDIT_MAX_TEXT
+            && $credit === trim($credit)
+            && preg_match('/(?<!<)<++[a-zA-Z\/!?]/', $credit) !== 1
+            && preg_match('/[\p{Cc}]|\s{2,}|[^\S ]/u', $credit) !== 1;
+
+        if (!$clean) {
+            $problems->add("$where.params.credit must be non-empty plain text of at most " . CREDIT_MAX_TEXT
+                . ' characters, with no markup, control characters, runs of whitespace or surrounding spaces.');
+        }
+    }
+
+    if (array_key_exists('credit_url', $params)) {
+        if (!array_key_exists('credit', $params)) {
+            $problems->add("$where.params.credit_url needs a credit: the link is shown on the credit text.");
+        }
+
+        $url   = $params['credit_url'];
+        $parts = is_string($url) ? parse_url($url) : false;
+        $valid = is_string($url)
+            && $url !== ''
+            && strlen($url) <= CREDIT_MAX_URL
+            && preg_match('/[\s\x00-\x1F\x7F"\'<>`\\\\]/', $url) !== 1
+            && filter_var($url, FILTER_VALIDATE_URL) !== false
+            && is_array($parts)
+            && strtolower($parts['scheme'] ?? '') === 'https'
+            && ($parts['host'] ?? '') !== ''
+            && !isset($parts['user'])
+            && !isset($parts['pass']);
+
+        if (!$valid) {
+            $problems->add("$where.params.credit_url must be an https URL with a host, of at most " . CREDIT_MAX_URL . ' characters.');
+        }
+    }
 }
 
 /**
