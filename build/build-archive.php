@@ -12,8 +12,8 @@
  *
  * The rules mirror Cwmcontentimporter and Cwmdemocontentfetcher on
  * Proclaim's 11.0.0-dev branch, so a payload that passes here is one the
- * site will accept, apart from the checks only a live site can make: a title
- * or alias that already exists there, and a topic or server it lacks.
+ * site will accept, apart from the checks only a live site can make: a title,
+ * alias or server name that already exists there, and a topic it lacks.
  *
  * The archive is built the same way every time (sorted entries, fixed
  * timestamps and permissions), so rebuilding a tag with the same PHP and
@@ -29,7 +29,7 @@ declare(strict_types=1);
 const ROOT = __DIR__ . '/..';
 
 // Cwmcontentimporter::ALLOWED_SECTIONS.
-const SECTIONS = ['teachers', 'series', 'locations', 'messages', 'mediafiles', 'files'];
+const SECTIONS = ['servers', 'teachers', 'series', 'locations', 'messages', 'mediafiles', 'files'];
 
 // Cwmcontentimporter::ALIAS_PATTERN.
 const ALIAS_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
@@ -40,8 +40,10 @@ const IMAGE_ENTRY_PATTERN = '#^images/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp|gif)$#i
 // Cwmthumbnail::ALLOWED_PATHS: where a files[] entry may be copied to.
 const DEST_PREFIXES = ['images/biblestudy/studies/', 'images/biblestudy/teachers/', 'images/biblestudy/series/'];
 
-// Proclaim seeds these three servers, all of type legacy, the only type the importer accepts.
-const LEGACY_SERVERS = ['Legacy YouTube', 'Legacy MP3', 'Legacy PDF'];
+// Cwmcontentimporter::ALLOWED_SERVER_TYPES and SERVER_KEYS: the payload brings its own servers,
+// with no params, and its media files use only those.
+const SERVER_TYPES = ['youtube', 'direct'];
+const SERVER_KEYS  = ['id', 'server_name', 'type'];
 
 // Cwmcontentimporter::MEDIA_PARAM_ALLOWLIST.
 const MEDIA_PARAMS = [
@@ -97,6 +99,7 @@ function check(array $payload, bool $draft, Problems $problems): array
         }
     }
 
+    $servers   = servers($payload['servers'] ?? [], $problems);
     $teachers  = entries($payload['teachers'] ?? [], 'teachers', 'teachername', $problems);
     $series    = entries($payload['series'] ?? [], 'series', 'series_text', $problems);
     $messages  = entries($payload['messages'] ?? [], 'messages', 'studytitle', $problems);
@@ -168,8 +171,10 @@ function check(array $payload, bool $draft, Problems $problems): array
             $problems->add("mediafiles[$i].study_id does not match a messages[].id.");
         }
 
-        if (!in_array($media['server_name'] ?? null, LEGACY_SERVERS, true)) {
-            $problems->add("mediafiles[$i].server_name must be one of the seeded legacy servers: " . implode(', ', LEGACY_SERVERS) . '.');
+        $serverType = is_int($media['server_id'] ?? null) ? ($servers[$media['server_id']] ?? null) : null;
+
+        if ($serverType === null) {
+            $problems->add("mediafiles[$i].server_id does not match a servers[].id.");
         }
 
         $params = $media['params'] ?? null;
@@ -191,10 +196,10 @@ function check(array $payload, bool $draft, Problems $problems): array
             $problems->add("mediafiles[$i].params.filename is a placeholder or not an https URL. Use --draft to build anyway.");
         }
 
-        if (($media['server_name'] ?? '') === 'Legacy YouTube' && !$draft
+        if ($serverType === 'youtube' && !$draft
             && !preg_match('#^https://(www\.)?(youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}#', $url)
         ) {
-            $problems->add("mediafiles[$i] is on Legacy YouTube, so its filename must be a YouTube video URL.");
+            $problems->add("mediafiles[$i] is on a YouTube server, so its filename must be a YouTube video URL.");
         }
     }
 
@@ -313,6 +318,67 @@ function creditProblems(array $params, string $where, Problems $problems): void
             $problems->add("$where.params.credit_url must be an https URL with a host, of at most " . CREDIT_MAX_URL . ' characters.');
         }
     }
+}
+
+/**
+ * Checks the servers the payload brings: Cwmcontentimporter::validateServers().
+ *
+ * @param   list<mixed>  $servers   The servers section
+ * @param   Problems     $problems  Collects what is wrong
+ *
+ * @return  array<int, string>  Each valid id, with its type
+ */
+function servers(array $servers, Problems $problems): array
+{
+    $types = [];
+    $ids   = [];
+    $names = [];
+
+    foreach ($servers as $i => $server) {
+        if (!is_array($server)) {
+            $problems->add("servers[$i] must be an object.");
+            continue;
+        }
+
+        foreach (array_diff(array_keys($server), SERVER_KEYS) as $key) {
+            $problems->add("servers[$i].$key is not a key the importer accepts: a server is created with no params.");
+        }
+
+        $id   = $server['id'] ?? null;
+        $name = $server['server_name'] ?? null;
+        $type = $server['type'] ?? null;
+
+        if (!is_int($id) || $id <= 0 || isset($ids[$id])) {
+            $problems->add("servers[$i] needs a positive, unique integer id.");
+            $id = null;
+        } else {
+            $ids[$id] = true;
+        }
+
+        $plain = is_string($name)
+            && $name !== ''
+            && mb_strlen($name) <= 250
+            && $name === trim($name)
+            && preg_match('/(?<!<)<++[a-zA-Z\/!?]/', $name) !== 1
+            && preg_match('/[\p{Cc}]|\s{2,}|[^\S ]/u', $name) !== 1
+            && preg_match('/javascript:|on\w+\s*=/i', $name) !== 1;
+
+        if (!$plain) {
+            $problems->add("servers[$i].server_name must be non-empty plain text of at most 250 characters.");
+        } elseif (isset($names[$name])) {
+            $problems->add("servers[$i] reuses server_name \"$name\".");
+        } else {
+            $names[$name] = true;
+        }
+
+        if (!in_array($type, SERVER_TYPES, true)) {
+            $problems->add("servers[$i].type must be one of: " . implode(', ', SERVER_TYPES) . '.');
+        } elseif ($id !== null) {
+            $types[$id] = $type;
+        }
+    }
+
+    return $types;
 }
 
 /**
