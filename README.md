@@ -46,7 +46,7 @@ Release 1.2.0:
 - **Images.** Each teacher and series has an illustrated image, linked on import (Proclaim 11 imports images since [Proclaim#2553](https://github.com/Joomla-Bible-Study/Proclaim/issues/2553)). Messages have none.
 - **Video.** Two YouTube videos, playing inline: one on "The Foundation of Faith" and one on "A Life of Prayer". YouTube is the only media type this set demonstrates, by decision. Each carries its credit in the media file's own credit field, shown under the player. See [Credits](#credits).
 - **Live-checked** on Proclaim 11 (11.0.0-dev), Joomla 6.1, with CWM Scripture library 1.1.33. The set imported, showed both credits under their players in simple mode, and was removed cleanly: rows, image folders and page views.
-- **ARS cataloguing** still waits on a category and update stream created in the ARS admin, which has no API for them.
+- **Listed in ARS** under [Proclaim Demo Content](https://www.christianwebministries.org/component/ars/releases/proclaim-demo-content.html) (category 8), as a link to the GitHub release asset. Earlier releases aren't listed: current Proclaim 11 can't import them.
 
 Release 1.1.0 used Proclaim's seeded "Legacy YouTube" server. Release 1.0.0 had one video, its credit in the message text, and no images.
 
