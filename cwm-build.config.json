@@ -1,11 +1,23 @@
 {
-    "_comment": "Not a Joomla extension — no extension/build/manifests block, unlike every other cwm-build-tools consumer. The archive is content/manifest.json + content/images/, zipped directly (see README). ars.categoryId and ars.updateStreamId are placeholders: no 'Demo Content' category exists yet, and plg_webservices_ars has no creation API for either — both need creating via the ARS admin UI (System -> Manage -> Akeeba Release System) before cwm-ars-publish can be used here. Fill in the real ids once created.",
+    "_comment": "Not a Joomla extension — no extension/build/manifests block, unlike every other cwm-build-tools consumer. The archive is content/manifest.json + content/images/, zipped directly (see README). ARS category 8 (Proclaim Demo Content) was created through the ARS API; update stream 7 was created in the ARS admin, which has no API for streams. No site reads that stream: Proclaim's setup wizard downloads the GitHub release it pins, so the listing is for people. Publish a release with: bash <Proclaim>/libraries/vendor/cwm/build-tools/scripts/ars-publish.sh -v X.Y.Z -f dist/proclaim-demo-content-X.Y.Z.zip -n <notes.md>",
     "ars": {
         "endpoint": "https://www.christianwebministries.org",
-        "categoryId": 0,
-        "updateStreamId": 0,
+        "categoryId": 8,
+        "updateStreamId": 7,
+        "_environments_comment": "Same ids as Proclaim: 45 = Joomla 5, 46 = Joomla 6, 48 = PHP 8.3, 49 = PHP 8.4, 50 = PHP 8.5. cwm-ars-publish refuses an item without environments.",
+        "environments": [
+            "45",
+            "46",
+            "48",
+            "49",
+            "50"
+        ],
         "tokenItem": "CWM ARS API Token",
-        "tokenVault": "CWM"
+        "tokenVault": "CWM",
+        "timezone": "America/Chicago",
+        "zipPrefix": "proclaim-demo-content",
+        "aliasPrefix": "proclaim-demo-content",
+        "itemDescription": "Proclaim demo content archive"
     },
     "github": {
         "owner": "Joomla-Bible-Study",
